@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 情報漏洩対策：外部サーバーへの通信をブラウザレベルで完全遮断 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none';" />
+  <title>Closed-Loop R&D Workbench</title>
+  <style>
+{{INCLUDE:styles/01_base.css}}
+{{INCLUDE:styles/02_components.css}}
+{{INCLUDE:styles/03_diagrams.css}}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Closed-Loop R&amp;D Workbench (Local &amp; Zero-Network)</h1>
+    <p>CSP (connect-src 'none') 有効・ローカル完結モードで稼働中</p>
+  </div>
+  <script>
+{{INCLUDE:js/core/06_ai_bridge.js}}
+{{INCLUDE:js/99_bootstrap.js}}
+  </script>
+</body>
+</html>
