@@ -1,0 +1,13 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S1-2] 製品機能系統図（コンパクトツリー＋ホバー詳細表示）</h2>
+    <button type="button" class="btn-xs" onclick="addFuncTreeNodePrompt()">+ 機能ノード追加</button>
+  </div>
+  <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">
+    ※ 機能区分・自動生成区分・題目をコンパクト表示し、次の水準の詳細説明はノードにマウスオーバーすると吹き出しで表示されます。親削除時は子孫も連動削除されます。
+  </div>
+  <div class="scroll-box-wrap">
+    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-functree')">サイズリセット</button>
+    <div class="scroll-box" data-box-id="s1-functree" data-default-height="180px" id="s1FuncTreeContainer"></div>
+  </div>
+</div>

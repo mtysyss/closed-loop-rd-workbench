@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S4-2] インタラクティブ・シミュレータ（予測CI・外挿警告・後工程故障リスク）</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" onclick="exportCurrentSimCondition('csv')">入力条件をCSV保存</button>
+      <button type="button" onclick="exportCurrentSimCondition('json')">入力条件をJSON保存</button>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div id="s4SliderContainer" style="background:var(--surface-sub);padding:10px;border-radius:6px;border:1px solid var(--border);"></div>
+    <div>
+      <table>
+        <thead><tr><th>評価項目</th><th>算出値 / 判定</th></tr></thead>
+        <tbody id="s4SimKpiBody"></tbody>
+      </table>
+      <div id="s4SimWarningBox" style="margin-top:8px;"></div>
+    </div>
+  </div>
+</div>

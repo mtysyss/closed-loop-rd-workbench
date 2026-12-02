@@ -1,0 +1,29 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S2-3] トレードオフ/NG領域制約 ＆ クローズドループ検証履歴</h2>
+    <button type="button" class="btn-primary" onclick="recordIterationSnapshot()">現在の指標を履歴に記録</button>
+  </div>
+  <div class="form-row" style="background:var(--surface-sub);padding:8px;border-radius:6px;border:1px solid var(--border);margin-bottom:10px;">
+    <div class="form-group">
+      <label>トレードオフ副応答 Y2 名称</label>
+      <input type="text" id="s2Y2NameInput" onchange="updateS2Constraints()" />
+    </div>
+    <div class="form-group">
+      <label>Y2 許容上限（超過でNG判定）</label>
+      <input type="number" step="any" id="s2Y2LimitInput" style="width:110px;" onchange="updateS2Constraints()" />
+    </div>
+    <div class="form-group" style="flex:1;min-width:220px;">
+      <label>NG境界・物理限界の補足メモ</label>
+      <input type="text" id="s2NgDescInput" placeholder="例：高温・過剰架橋域で脆性クラック・黄変発生" onchange="updateS2Constraints()" />
+    </div>
+  </div>
+  <div class="grid-2">
+    <div id="s2HistorySvgBox"></div>
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s2-history')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s2-history" data-default-height="185px">
+        <table id="s2HistoryTable"></table>
+      </div>
+    </div>
+  </div>
+</div>

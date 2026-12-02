@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- 情報漏洩対策：外部サーバーへの通信をブラウザレベルで完全遮断 -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none';" />
-  <title>Closed-Loop R&D Workbench</title>
+  <title>Closed-Loop R&amp;D Workbench</title>
   <style>
 {{INCLUDE:styles/01_base.css}}
 {{INCLUDE:styles/02_components.css}}
@@ -13,12 +13,88 @@
   </style>
 </head>
 <body>
-  <div id="app">
-    <h1>Closed-Loop R&amp;D Workbench (Local &amp; Zero-Network)</h1>
-    <p>CSP (connect-src 'none') 有効・ローカル完結モードで稼働中</p>
-  </div>
+  <header class="topbar">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h1 class="brand-title">Closed-Loop R&amp;D Workbench</h1>
+        <span class="security-pill">🔒 Zero-Network / Local-Only (CSP Active)</span>
+      </div>
+      <div id="globalStatusSummary" class="brand-sub">初期化中...</div>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" onclick="loadDemoPreset()">架空デモ読込</button>
+      <button type="button" class="btn-danger" onclick="resetToBlank()">白紙リセット（空で開始）</button>
+      <button type="button" onclick="exportProjectJson()">Project JSON保存</button>
+      <label style="display:inline-block;">
+        <span style="padding:6px 11px;border-radius:5px;border:1px solid var(--border);background:#fff;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-block;">Project JSON読込</span>
+        <input type="file" accept=".json" onchange="importProjectJson(event)" style="display:none;" />
+      </label>
+    </div>
+  </header>
+
+  <nav class="stage-tabs">
+    <button type="button" class="stage-tab active" data-stage="1" onclick="switchStage(1)">Stage 1: 要求・機能系統図・特徴量</button>
+    <button type="button" class="stage-tab" data-stage="2" onclick="switchStage(2)">Stage 2: 理論・機能/事象FTA</button>
+    <button type="button" class="stage-tab" data-stage="3" onclick="switchStage(3)">Stage 3: 実験モデル・FMEA</button>
+    <button type="button" class="stage-tab" data-stage="4" onclick="switchStage(4)">Stage 4: CSV統合・シミュレータ</button>
+    <button type="button" class="stage-tab" data-stage="5" onclick="switchStage(5)">Stage 5: 欠損・ボトルネック診断</button>
+    <button type="button" class="stage-tab" data-stage="6" onclick="switchStage(6)">Stage 6: 実験計画・方針書還流</button>
+  </nav>
+
+  <main class="container">
+    <section class="stage-panel active" data-stage="1">
+{{INCLUDE:partials/stage1/s1_ai_bridge.html}}
+{{INCLUDE:partials/stage1/s1_req_extract.html}}
+{{INCLUDE:partials/stage1/s1_func_tree.html}}
+{{INCLUDE:partials/stage1/s1_features.html}}
+    </section>
+    <section class="stage-panel" data-stage="2">
+{{INCLUDE:partials/stage2/s2_theory_cond.html}}
+{{INCLUDE:partials/stage2/s2_fta_tree.html}}
+{{INCLUDE:partials/stage2/s2_history_chart.html}}
+    </section>
+    <section class="stage-panel" data-stage="3">
+{{INCLUDE:partials/stage3/s3_model_def.html}}
+{{INCLUDE:partials/stage3/s3_fmea_table.html}}
+    </section>
+    <section class="stage-panel" data-stage="4">
+{{INCLUDE:partials/stage4/s4_csv_mapper.html}}
+{{INCLUDE:partials/stage4/s4_simulator.html}}
+{{INCLUDE:partials/stage4/s4_parity_export.html}}
+    </section>
+    <section class="stage-panel" data-stage="5">
+{{INCLUDE:partials/stage5/s5_density_map.html}}
+{{INCLUDE:partials/stage5/s5_bottleneck.html}}
+    </section>
+    <section class="stage-panel" data-stage="6">
+{{INCLUDE:partials/stage6/s6_doe_matrix.html}}
+{{INCLUDE:partials/stage6/s6_report_loop.html}}
+    </section>
+  </main>
+
   <script>
+{{INCLUDE:js/core/01_state.js}}
+{{INCLUDE:js/core/02_presets.js}}
+{{INCLUDE:js/core/03_cascade.js}}
+{{INCLUDE:js/core/04_math_ridge.js}}
+{{INCLUDE:js/core/05_ui_helpers.js}}
 {{INCLUDE:js/core/06_ai_bridge.js}}
+{{INCLUDE:js/stage1/s1_ai_bridge.js}}
+{{INCLUDE:js/stage1/s1_req_extract.js}}
+{{INCLUDE:js/stage1/s1_func_tree.js}}
+{{INCLUDE:js/stage1/s1_features.js}}
+{{INCLUDE:js/stage2/s2_theory_cond.js}}
+{{INCLUDE:js/stage2/s2_fta_tree.js}}
+{{INCLUDE:js/stage2/s2_history_chart.js}}
+{{INCLUDE:js/stage3/s3_model_def.js}}
+{{INCLUDE:js/stage3/s3_fmea_table.js}}
+{{INCLUDE:js/stage4/s4_csv_mapper.js}}
+{{INCLUDE:js/stage4/s4_simulator.js}}
+{{INCLUDE:js/stage4/s4_parity_export.js}}
+{{INCLUDE:js/stage5/s5_density_map.js}}
+{{INCLUDE:js/stage5/s5_bottleneck.js}}
+{{INCLUDE:js/stage6/s6_doe_matrix.js}}
+{{INCLUDE:js/stage6/s6_report_loop.js}}
 {{INCLUDE:js/99_bootstrap.js}}
   </script>
 </body>

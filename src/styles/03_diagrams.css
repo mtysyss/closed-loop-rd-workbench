@@ -1,0 +1,5 @@
+.tree-node { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; margin: 3px 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; position: relative; font-size: 12px; }
+.tree-node:hover { border-color: var(--primary); background: #f0fdfa; }
+.hover-popover { display: none; position: absolute; left: 0; top: 100%; margin-top: 4px; min-width: 260px; max-width: 380px; background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; font-size: 11.5px; z-index: 50; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+.tree-node:hover .hover-popover { display: block; }
+svg.chart-svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; }

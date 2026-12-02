@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S1-1] 対象分野・文献登録・要求事項抽出（Top N）＆確定</h2>
+    <span id="s1ConfirmBadge" class="badge b-warn">未確定</span>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label>対象製品分野（抽象化・一般化した名称）</label>
+        <input type="text" id="s1DomainInput" placeholder="例：熱硬化性コーティング樹脂材料" oninput="syncStage1Meta()" />
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label>後工程・使用条件・制約メモ（塗工・硬化・成形・耐久条件など）</label>
+        <textarea id="s1PostProcInput" rows="2" placeholder="例：バーコート塗工後、150℃乾燥炉で硬化し折り曲げ加工を実施" oninput="syncStage1Meta()"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>抽出表示件数 (Top N)</label>
+          <input type="number" id="s1TopNInput" value="6" min="2" max="20" style="width:75px;" />
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <label>&nbsp;</label>
+          <button type="button" class="btn-primary" onclick="extractRequirementCandidatesLocal()">ローカル観点抽出（Top N生成）</button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">先行文献・資料の登録（出典区分＋リファレンスリンク）</div>
+        <div class="form-row">
+          <select id="s1RefCatInput">
+            <option value="学術論文">学術論文</option>
+            <option value="特許公報">特許公報</option>
+            <option value="評価規格">評価規格</option>
+            <option value="手持ち資料">手持ち資料</option>
+          </select>
+          <input type="text" id="s1RefTitleInput" placeholder="文献タイトル・公報番号・ファイル名" style="flex:1;min-width:160px;" />
+          <input type="url" id="s1RefUrlInput" placeholder="参照URL (任意)" style="width:150px;" />
+          <button type="button" onclick="addReferenceItem()">追加</button>
+          <label style="cursor:pointer;">
+            <span style="padding:5px 8px;border:1px solid var(--border);border-radius:4px;background:#fff;font-size:12px;font-weight:600;display:inline-block;">ファイル登録</span>
+            <input type="file" onchange="uploadReferenceFile(event)" style="display:none;" />
+          </label>
+        </div>
+        <div class="scroll-box-wrap">
+          <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-refs')">サイズリセット</button>
+          <div class="scroll-box" data-box-id="s1-refs" data-default-height="120px" id="s1RefListBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:12px;font-weight:700;">抽出された要求事項候補（優先度順 Top N）</div>
+      <div class="scroll-box-wrap">
+        <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-cands')">サイズリセット</button>
+        <div class="scroll-box" data-box-id="s1-cands" data-default-height="165px">
+          <table id="s1CandidateTable"></table>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+        <span>確定要求事項リスト（目的変数 Y 候補）</span>
+        <button type="button" class="btn-xs" onclick="addManualRequirement()">+ 手入力で要求追加</button>
+      </div>
+      <div class="scroll-box-wrap">
+        <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-reqs')">サイズリセット</button>
+        <div class="scroll-box" data-box-id="s1-reqs" data-default-height="165px">
+          <table id="s1ReqConfirmedTable"></table>
+        </div>
+      </div>
+      <div style="margin-top:8px;text-align:right;">
+        <button type="button" class="btn-primary" onclick="confirmRequirementsAndGenerate()">要求を確定して機能系統図・特徴量を自動生成</button>
+      </div>
+    </div>
+  </div>
+</div>

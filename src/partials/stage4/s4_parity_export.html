@@ -1,0 +1,10 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S4-3] 層別・欠損領域表示付きパリティ図 ＆ 現場配布用単体シミュレータHTML出力</h2>
+    <button type="button" class="btn-primary" onclick="exportStandaloneSimulatorHtml()">配布用単体シミュレータHTMLを書き出し</button>
+  </div>
+  <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">
+    ※ 青点＝文献引用領域、緑点＝自社実験領域、赤×＝NG発生点、橙色帯＝目標予測に必要なデータ欠損領域（外挿ギャップ帯）を色分け表示します。配布用HTMLには外部通信遮断（CSP）が自動付与されます。
+  </div>
+  <div id="s4ParitySvgBox"></div>
+</div>
