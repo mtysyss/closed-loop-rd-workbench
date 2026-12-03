@@ -569,6 +569,7 @@ function submitModalS2Theory() {
   }
   saveState();
   closeInputModal();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 
@@ -588,6 +589,7 @@ function submitModalS2Fta() {
   });
   saveState();
   closeInputModal();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 

@@ -111,17 +111,20 @@ function autoHydrateFromCsv() {
 function autoHydrateFromTheory(theoryItem) {
   if (!theoryItem) return false;
   let hydrated = false;
-  if (!state.stage1.features.length) {
-    const nums = String(theoryItem.validRange || "").match(/[-+]?[0-9]*\.?[0-9]+/g);
+  const targetId = (theoryItem.featureId || "X1").trim() || "X1";
+  const exists = state.stage1.features.some(f => f.id === targetId);
+  if (!exists) {
+    const cleanedRange = String(theoryItem.validRange || "").replace(/\b[A-Za-z_]+[0-9]+\b/g, "");
+    const nums = cleanedRange.match(/[-+]?[0-9]*\.?[0-9]+/g);
     const minV = nums && nums.length >= 1 ? parseFloat(nums[0]) : 0;
     const maxV = nums && nums.length >= 2 ? parseFloat(nums[1]) : (minV + 100);
     state.stage1.features.push({
-      id: theoryItem.featureId || "X1",
-      name: `${theoryItem.name} 支配因子`,
+      id: targetId,
+      name: `${theoryItem.name || "理論因子"} 支配因子`,
       unit: "-",
       min: minV,
       max: maxV,
-      reqId: "REQ-TH",
+      reqId: state.stage1.requirements[0]?.id || "REQ-TH",
       impact: 5,
       controllability: 4,
       cost: 2,
@@ -130,6 +133,10 @@ function autoHydrateFromTheory(theoryItem) {
     });
     hydrated = true;
   }
-  if (hydrated) saveState();
+  if (hydrated) {
+    saveState();
+    if (typeof renderStage1 === "function") renderStage1();
+    if (typeof syncAllSmartSections === "function") syncAllSmartSections();
+  }
   return hydrated;
 }

@@ -1,33 +1,33 @@
-<div id="sec-s4-parity" class="smart-section is-empty">
-  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s4-parity', 's4_csv_upload')">
-    <div class="smart-section-title">
-      <span class="smart-section-chevron">▶</span>
-      <span>[S4-3] 層別・欠損領域パリティ図 ＆ シミュレータHTML出力</span>
-      <span class="smart-section-summary"></span>
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">[S4-3] 層別・欠損領域パリティ図 ＆ シミュレータHTML出力</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" onclick="exportStandaloneSimulator()">汎用配布用単体HTML（回帰モデル版）を書き出し</button>
     </div>
-    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div class="smart-section-body">
-    <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-      <button type="button" class="btn-xs" onclick="exportStandaloneSimulatorHtml()">汎用配布用単体HTML（回帰モデル版）を書き出し</button>
+
+  <div style="margin-bottom:12px;">
+    <svg id="s4ParitySvg" viewBox="0 0 640 260" width="100%" style="max-height:260px;border:1px solid var(--border);border-radius:6px;background:#fff;"></svg>
+  </div>
+
+  <div class="ai-bridge-box" style="border-top:2px solid var(--primary);padding-top:10px;margin-top:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+      <strong style="font-size:13px;color:var(--primary);">🧪 現象特化型・仮想実験室シミュレーターHTML生成（組織AI連携）</strong>
+      <span class="badge b-ok">Stage 1〜3の理論・特徴量・NG制約を自動統合</span>
     </div>
-    <div id="s4ParitySvgBox" style="margin-bottom:12px;"></div>
-    <div class="ai-bridge-box" style="border-top:2px solid var(--primary);padding-top:10px;margin-bottom:0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-        <strong style="font-size:13px;color:var(--primary);">🧪 現象特化型・仮想実験室シミュレーターHTML生成（組織AI連携）</strong>
-        <span class="badge b-ok">Stage 1〜3の理論・特徴量・NG制約を自動統合</span>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 8px 0;">
+      Stage 1〜3で整理した操作因子・物理化学理論・FMEA/NG制約を「帳尻合わせ禁止の設計仕様プロンプト」へ自動変換し、選択中の組織アカウントAI（Stage 1設定）で単一HTMLシミュレーターを生成させます。
+    </p>
+    <div class="form-row">
+      <div class="form-group" style="flex:2;min-width:260px;">
+        <label>可視化したい対象・空間/時間スケール（追記事項）</label>
+        <input type="text" id="s4CustomSimScopeInput" placeholder="例：分子量分布(MWD)の経時変化 / 触媒表面の反応座標とC1-C20分布 / スクラッチ断面応力とWLI干渉縞" />
       </div>
-      <div class="form-row">
-        <div class="form-group" style="flex:2;min-width:260px;">
-          <label>可視化したい対象・空間/時間スケール（追記事項）</label>
-          <input type="text" id="s4CustomSimScopeInput" placeholder="例：分子量分布(MWD)の経時変化 / スクラッチ断面応力とWLI干渉縞" />
-        </div>
-        <div class="form-group" style="justify-content:flex-end;">
-          <label>&nbsp;</label>
-          <button type="button" class="btn-primary" onclick="launchCustomPhenomenonSimulatorPrompt()">専用シミュレーター生成プロンプトをコピーしてAI起動</button>
-        </div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button type="button" class="btn-primary" onclick="launchCustomPhenomenonSimulatorPrompt()">専用シミュレーター生成プロンプトをコピーしてAI起動</button>
       </div>
-      <div id="s4CustomSimFeedback" style="font-size:12px;margin-top:6px;"></div>
     </div>
+    <div id="s4CustomSimFeedback" style="font-size:12px;margin-top:6px;"></div>
   </div>
 </div>

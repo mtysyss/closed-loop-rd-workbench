@@ -71,7 +71,7 @@ function updateSimulatorOutputsOnly() {
   const warnBox = document.getElementById("s4SimWarningBox");
   if (warnBox) {
     const msgs = [];
-    if (unc.minDist >= 0.35) msgs.push("<div class=\"badge b-warn\" style=\"display:block;margin-bottom:4px;\">⚠ 外挿警告：既存データから離れた未踏領域です（±95%CI拡大）。確認実験を推奨します。</div>");
+    if (unc.minDist >= 0.35) msgs.push("<div class=\"badge b-warn\" style=\"display:block;margin-bottom:4px;\">⚠ 外挿警告 <a href=\"javascript:void(0)\" onclick=\"jumpToUpstreamReview(2, '')\" style=\"margin-left:8px;font-size:12px;text-decoration:underline;\">[理論の適用限界・FTAを点検 ↗]</a>：既存データから離れた未踏領域です（±95%CI拡大）。確認実験を推奨します。</div>");
     if (isNg) msgs.push("<div class=\"badge b-ng\" style=\"display:block;margin-bottom:4px;\">🚨 NG制約警告：" + escapeHtml(state.stage2.constraints.y2Name) + " が許容上限を超過し、後工程不良（クラック/失活等）の恐れがあります。</div>");
     warnBox.innerHTML = msgs.join("") || "<div class=\"badge b-ok\" style=\"display:block;\">✓ 許容プロセスウィンドウ内の安定条件です。</div>";
   }

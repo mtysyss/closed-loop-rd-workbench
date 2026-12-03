@@ -50,6 +50,7 @@ function generateTheoryTemplatesFromFeatures() {
     }
   });
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 
@@ -69,11 +70,13 @@ function addTheoryManual() {
   state.stage2.theories.push(_newTh);
   if (typeof autoHydrateFromTheory === 'function') autoHydrateFromTheory(_newTh);
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 
 function removeTheoryItem(idx) {
   state.stage2.theories.splice(idx, 1);
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
