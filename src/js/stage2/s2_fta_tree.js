@@ -18,12 +18,12 @@ function seedFtaFromStage1() {
     ? (state.meta.domain || "対象製品") + "の主要機能未達・後工程不良"
     : "異常発生・モデル予測と実測の著しい乖離事象";
   const topId = "FTA-" + (Date.now() % 10000);
-  state.stage2.ftaNodes.push({
+  ((nodeObj) => { const _ftaExists = state.stage2.ftaNodes.some(n => n.label === nodeObj.label && (n.parentId || '') === (nodeObj.parentId || '')); if (!_ftaExists) state.stage2.ftaNodes.push(nodeObj); })({
     id: topId, mode, parentId: null, childGate: "OR",
     label: topLabel, detail: "Stage 1の要求・機能系統図から展開されたトップ事象", tag: "", verifiedBy: ""
   });
   state.stage1.features.filter(f => f.selected).slice(0, 2).forEach((f, i) => {
-    state.stage2.ftaNodes.push({
+    ((nodeObj) => { const _ftaExists = state.stage2.ftaNodes.some(n => n.label === nodeObj.label && (n.parentId || '') === (nodeObj.parentId || '')); if (!_ftaExists) state.stage2.ftaNodes.push(nodeObj); })({
       id: topId + "-" + (i + 1), mode, parentId: topId, childGate: "OR",
       label: f.name + "(" + f.id + ")の境界領域での挙動不安定・データ不足",
       detail: "範囲 " + f.min + "〜" + f.max + f.unit + " における理論・実測ギャップ",
@@ -38,7 +38,7 @@ function addFtaNodePrompt(parentId) {
   const mode = state.stage2.ftaMode || "function";
   const label = prompt("FTA事象名を入力してください:", parentId ? "下位要因事象（または中間事象）" : "トップ事象");
   if (!label) return;
-  state.stage2.ftaNodes.push({
+  ((nodeObj) => { const _ftaExists = state.stage2.ftaNodes.some(n => n.label === nodeObj.label && (n.parentId || '') === (nodeObj.parentId || '')); if (!_ftaExists) state.stage2.ftaNodes.push(nodeObj); })({
     id: "FTA-" + (Date.now() % 10000),
     mode,
     parentId,

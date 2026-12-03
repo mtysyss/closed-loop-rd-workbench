@@ -72,10 +72,12 @@ function handleStage4CsvUpload(event) {
       added++;
     }
     if (added > 0) {
+      const wasHydrated = typeof autoHydrateFromCsv === 'function' ? autoHydrateFromCsv() : false;
       state.meta.iteration += 1;
       fitRidgeModel();
       recordIterationSnapshot();
       renderAll();
+      if (typeof syncAllSmartSections === "function") syncAllSmartSections();
       alert(`${added} 件の実験データを取り込み、モデル再同定と Iteration #${state.meta.iteration} 更新を完了しました。`);
     }
   };
