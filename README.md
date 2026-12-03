@@ -4,6 +4,11 @@
 
 サーバー構築やインストールは不要で、配布用の `closed-loop-rd-workbench.html` を手元のWebブラウザで開くだけで動作します。
 
+* 📖 **[ユーザーコンセプトガイド（v0.2.0 / 図解ワークフロー・設計思想）](https://www.pccpmdev.jp/closedlooprdworkbench/v020-20261203.html)**
+* 📦 **[Releases（最新版HTMLダウンロード）](https://github.com/mtysyss/closed-loop-rd-workbench/releases)**
+
+---
+
 ---
 
 ## 主な特徴（v0.2.0）
@@ -27,11 +32,11 @@
 ---
 
 ## 使い方
-
 1. [Releases](https://github.com/mtysyss/closed-loop-rd-workbench/releases) から最新の `closed-loop-rd-workbench.html` をダウンロードします。
 2. ダウンロードした HTML ファイルを Chrome / Edge / Safari などのWebブラウザで直接開きます。
 3. 初回起動時は架空のデモデータが読み込まれています。ご自身のテーマで始める場合は、上部ツールバーの **「白紙リセット（空で開始）」** をクリックしてください。
 4. 作業内容はブラウザ内に自動保存されるほか、**「Project JSON保存 / 読込」** で任意のフォルダへバックアップ・共有できます（旧バージョン `v0.1.x` で保存した JSON も自動マイグレーション対応）。
+5. 詳しい作業フロー（CSV先行ルート・理論先行ルート・逆引きナビゲーション）やAI連携の役割分担については、**[ユーザーコンセプトガイド（v0.2.0）](https://www.pccpmdev.jp/closedlooprdworkbench/v020-20261203.html)** をご参照ください（リポジトリ内の `docs/USER_GUIDE.html` にもソースを同梱しています）。
 
 ---
 
