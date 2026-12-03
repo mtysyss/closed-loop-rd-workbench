@@ -1,21 +1,28 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S2-1] 先行技術・適用理論の収集 ＆ 理論追加条件の保持</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" onclick="launchAiTheorySearch()">組織AIで理論調査プロンプト起動</button>
-      <button type="button" onclick="generateTheoryTemplatesFromFeatures()">特徴量から理論ひな型を追加</button>
-      <button type="button" class="btn-primary" onclick="addTheoryManual()">+ 理論追加</button>
+<div id="sec-s2-theory" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s2-theory', 's2_theory_add')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S2-1] 先行技術・適用理論の収集 ＆ 理論追加条件</span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div class="form-group" style="margin-bottom:8px;">
-    <label>保持中の「理論追加条件（対象特徴量・工程・要求前提）」</label>
-    <input type="text" id="s2TheoryCondInput" onchange="updateS2TheoryCond()" />
-  </div>
-  <div id="s2AiFeedback" style="font-size:11.5px;margin-bottom:6px;"></div>
-  <div class="scroll-box-wrap">
-    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s2-theories')">サイズリセット</button>
-    <div class="scroll-box" data-box-id="s2-theories" data-default-height="175px">
-      <table id="s2TheoryTable"></table>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <div style="font-size:12px;color:var(--muted);"><strong>前提条件：</strong><span id="s2TheoryCondSummaryText">-</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn-xs" onclick="launchAiTheorySearch()">組織AIで理論調査起動</button>
+        <button type="button" class="btn-xs" onclick="generateTheoryTemplatesFromFeatures()">特徴量からひな型追加</button>
+        <button type="button" class="btn-xs btn-primary" onclick="openSectionInputModal('s2_theory_add')">＋ 理論追加</button>
+      </div>
+    </div>
+    <input type="hidden" id="s2TheoryCondInput" />
+    <div id="s2AiFeedback" style="font-size:11.5px;margin-bottom:6px;"></div>
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s2-theories')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s2-theories" data-default-height="175px">
+        <table id="s2TheoryTable"></table>
+      </div>
     </div>
   </div>
 </div>

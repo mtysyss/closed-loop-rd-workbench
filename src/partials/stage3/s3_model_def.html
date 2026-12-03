@@ -1,32 +1,25 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S3-1] 製品開発向け実験モデル定義 ＆ リッジ回帰パラメータ同定</h2>
-    <button type="button" class="btn-primary" onclick="runRidgeFitAndRefresh()">累積データからリッジ回帰で再同定</button>
+<div id="sec-s3-model" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s3-model', 's3_model_edit')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S3-1] 実験モデル定義 ＆ リッジ回帰パラメータ同定</span>
+      <span class="smart-section-summary"></span>
+    </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div class="form-row">
-    <div class="form-group">
-      <label>主目的物性 Y1 名称</label>
-      <input type="text" id="s3Y1NameInput" onchange="updateS3ModelMeta()" />
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <div style="font-size:12.5px;"><strong>目標仕様：</strong><span id="s3ModelSpecSummaryText">-</span></div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-xs" onclick="openSectionInputModal('s3_model_edit')">目標・λ設定を編集</button>
+        <button type="button" class="btn-xs btn-primary" onclick="runRidgeFitAndRefresh()">累積データから再同定</button>
+      </div>
     </div>
-    <div class="form-group">
-      <label>単位</label>
-      <input type="text" id="s3Y1UnitInput" style="width:75px;" onchange="updateS3ModelMeta()" />
+    <input type="hidden" id="s3Y1NameInput" /><input type="hidden" id="s3Y1UnitInput" />
+    <input type="hidden" id="s3Y1TargetInput" /><input type="hidden" id="s3Y1TolInput" /><input type="hidden" id="s3LambdaInput" />
+    <div style="background:var(--surface-sub);padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;">
+      <strong>同定済み回帰モデル式（2次多項式＋交差項）：</strong>
+      <div id="s3FormulaText" style="font-family:monospace;margin-top:4px;color:#0f766e;"></div>
     </div>
-    <div class="form-group">
-      <label>目標値</label>
-      <input type="number" step="any" id="s3Y1TargetInput" style="width:95px;" onchange="updateS3ModelMeta()" />
-    </div>
-    <div class="form-group">
-      <label>許容幅 (±)</label>
-      <input type="number" step="any" id="s3Y1TolInput" style="width:85px;" onchange="updateS3ModelMeta()" />
-    </div>
-    <div class="form-group">
-      <label>正則化係数 λ</label>
-      <input type="number" step="0.01" min="0.0001" id="s3LambdaInput" style="width:90px;" onchange="updateS3ModelMeta()" />
-    </div>
-  </div>
-  <div style="background:var(--surface-sub);padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;">
-    <strong>同定済み回帰モデル式（2次多項式＋交差項）：</strong>
-    <div id="s3FormulaText" style="font-family:monospace;margin-top:4px;color:#0f766e;"></div>
   </div>
 </div>

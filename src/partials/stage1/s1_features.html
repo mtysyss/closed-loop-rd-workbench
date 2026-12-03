@@ -1,15 +1,24 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S1-3] 特徴量（X）ピックアップ表 ＆ Stage 2 遷移</h2>
-    <button type="button" class="btn-xs" onclick="addManualFeaturePrompt()">+ 特徴量追加</button>
-  </div>
-  <div class="scroll-box-wrap">
-    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-features')">サイズリセット</button>
-    <div class="scroll-box" data-box-id="s1-features" data-default-height="185px">
-      <table id="s1FeatureTable"></table>
+<div id="sec-s1-feat" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s1-feat', 's1_feat_add')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S1-4] 特徴量（X）ピックアップ表 ＆ Stage 2 遷移</span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
-    <button type="button" class="btn-primary" onclick="confirmStage1AndGoStage2()">確定して Stage 2（理論・FTA）へ進む →</button>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+      <button type="button" class="btn-xs" onclick="openSectionInputModal('s1_feat_add')">＋ 特徴量追加</button>
+    </div>
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s1-features')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s1-features" data-default-height="185px">
+        <table id="s1FeatureTable"></table>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn-primary" onclick="confirmStage1AndGoStage2()">確定して Stage 2（理論・FTA）へ進む →</button>
+    </div>
   </div>
 </div>

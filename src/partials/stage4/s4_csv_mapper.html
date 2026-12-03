@@ -1,26 +1,28 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S4-1] 自社実験・後工程評価 CSV 取込 ＆ 柔軟な列マッピング</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" onclick="downloadSampleCsvTemplate()">サンプルCSVひな形保存</button>
-      <label style="cursor:pointer;">
-        <span style="padding:6px 11px;border-radius:5px;border:1px solid var(--primary);background:var(--primary);color:#fff;font-size:12.5px;font-weight:600;display:inline-block;">CSVファイル読込・追記</span>
-        <input type="file" accept=".csv,.txt" onchange="handleStage4CsvUpload(event)" style="display:none;" />
-      </label>
+<div id="sec-s4-csv" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s4-csv', 's4_csv_upload')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S4-1] 自社実験・後工程評価 CSV 取込 ＆ 累積データ</span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div class="form-row" style="background:var(--surface-sub);padding:8px;border-radius:6px;border:1px solid var(--border);margin-bottom:8px;">
-    <div class="form-group"><label>X1列名</label><input type="text" id="mapColX1" style="width:85px;" onchange="saveS4ColMap()" /></div>
-    <div class="form-group"><label>X2列名</label><input type="text" id="mapColX2" style="width:85px;" onchange="saveS4ColMap()" /></div>
-    <div class="form-group"><label>X3列名</label><input type="text" id="mapColX3" style="width:85px;" onchange="saveS4ColMap()" /></div>
-    <div class="form-group"><label>Y1列名</label><input type="text" id="mapColY1" style="width:85px;" onchange="saveS4ColMap()" /></div>
-    <div class="form-group"><label>Y2列名</label><input type="text" id="mapColY2" style="width:85px;" onchange="saveS4ColMap()" /></div>
-    <div class="form-group"><label>NGフラグ列</label><input type="text" id="mapColNg" style="width:85px;" onchange="saveS4ColMap()" /></div>
-  </div>
-  <div class="scroll-box-wrap">
-    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s4-dataset')">サイズリセット</button>
-    <div class="scroll-box" data-box-id="s4-dataset" data-default-height="170px">
-      <table id="s4DatasetTable"></table>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px;">
+      <button type="button" class="btn-xs" onclick="downloadSampleCsvTemplate()">サンプルCSVひな形保存</button>
+      <button type="button" class="btn-xs btn-primary" onclick="openSectionInputModal('s4_csv_upload')">＋ CSV取込・列マッピング設定</button>
+    </div>
+        <input type="hidden" id="mapColX1" value="X1" />
+    <input type="hidden" id="mapColX2" value="X2" />
+    <input type="hidden" id="mapColX3" value="X3" />
+    <input type="hidden" id="mapColY1" value="Y1" />
+    <input type="hidden" id="mapColY2" value="Y2" />
+    <input type="hidden" id="mapColNg" value="NG" />
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s4-dataset')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s4-dataset" data-default-height="170px">
+        <table id="s4DatasetTable"></table>
+      </div>
     </div>
   </div>
 </div>

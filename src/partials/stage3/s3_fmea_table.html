@@ -1,18 +1,22 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S3-2] 初期・更新 FMEA テーブル（FTA連携・RPN = S × O × D）</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" onclick="syncFmeaFromFta()">FTAノードから故障モード取込</button>
-      <button type="button" class="btn-primary" onclick="addFmeaManual()">+ FMEA項目追加</button>
+<div id="sec-s3-fmea" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s3-fmea', 's3_fmea_add')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S3-2] 初期・更新 FMEA テーブル（FTA連携・RPN = S × O × D）</span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">
-    ※ 重大度（S: 1-10）、発生度（O: 1-10）、検出度（D: 1-10）を変更すると RPN が自動再計算され、Stage 5 のボトルネック優先度ランキングに直結します。
-  </div>
-  <div class="scroll-box-wrap">
-    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s3-fmea')">サイズリセット</button>
-    <div class="scroll-box" data-box-id="s3-fmea" data-default-height="260px">
-      <table id="s3FmeaTable"></table>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px;">
+      <button type="button" class="btn-xs" onclick="syncFmeaFromFta()">FTAノードから故障モード取込</button>
+      <button type="button" class="btn-xs btn-primary" onclick="openSectionInputModal('s3_fmea_add')">＋ FMEA項目追加</button>
+    </div>
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s3-fmea')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s3-fmea" data-default-height="260px">
+        <table id="s3FmeaTable"></table>
+      </div>
     </div>
   </div>
 </div>

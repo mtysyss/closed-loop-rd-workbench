@@ -1,10 +1,17 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S5-1] 探索空間 2次元格子密度マップ（データ欠損領域・NG境界の可視化）</h2>
-    <button type="button" class="btn-primary" onclick="runBottleneckDiagnostics()">ボトルネック＆欠損診断を再実行</button>
+<div id="sec-s5-map" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s5-map', 's4_csv_upload')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S5-1] 探索空間 2次元格子密度マップ（データ欠損領域・NG境界の可視化）</span>
+      <span class="smart-section-summary"></span>
+    </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">
-    ※ 横軸 X1 × 縦軸 X2 を 5×5 グリッドに分割し、実験点密度を表示します。破線枠の空白セル＝<strong>データ欠損領域（探索ターゲット）</strong>、緑枠＝実績あり、赤枠＝NG発生セルです。
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:11.5px;color:var(--muted);">※ 破線枠＝データ欠損領域、緑枠＝実績あり、赤枠＝NG発生セル</span>
+      <button type="button" class="btn-xs btn-primary" onclick="runBottleneckDiagnostics()">診断を再実行</button>
+    </div>
+    <div id="s5DensitySvgBox"></div>
   </div>
-  <div id="s5DensitySvgBox"></div>
 </div>

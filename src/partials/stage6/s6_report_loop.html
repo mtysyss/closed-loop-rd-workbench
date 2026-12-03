@@ -1,10 +1,17 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S6-2] 実験検討方針書（Markdown出力）＆ クローズドループ還流</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" onclick="copyPlanReport()">方針書をクリップボードへコピー</button>
-      <button type="button" class="btn-primary" onclick="switchStage(4)">実験完了後：Stage 4 へ戻って実測CSVを取込 →</button>
+<div id="sec-s6-rep" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s6-rep', 's6_doe_gen')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S6-2] 実験検討方針書（Markdown出力）＆ クローズドループ還流</span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <pre id="planReportBox" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:6px;padding:12px;white-space:pre-wrap;font-size:12.5px;margin:0;"></pre>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-xs" onclick="copyPlanReport()">方針書をコピー</button>
+      <button type="button" class="btn-xs btn-primary" onclick="switchStage(4)">実験完了後：Stage 4 へ戻って実測CSVを取込 →</button>
+    </div>
+    <pre id="planReportBox" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:6px;padding:12px;white-space:pre-wrap;font-size:12.5px;margin:0;"></pre>
+  </div>
 </div>
