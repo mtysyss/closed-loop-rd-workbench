@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closed-Loop R&D Workbench (v0.2.0) 利用者作業ネットワーク図＆設計アーキテクチャ解説</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --accent: #7c3aed;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .ver-badge {
+      display: inline-block;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    h2 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-size: 1.02rem;
+      color: #0f172a;
+      margin: 18px 0 8px;
+    }
+    p {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .svg-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 14px 0;
+    }
+    .svg-wrapper svg {
+      min-width: 820px;
+      height: auto;
+      display: block;
+    }
+    .scroll-hint {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: -6px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 860px) {
+      .scroll-hint {
+        display: block;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+    }
+    ul {
+      padding-left: 1.35rem;
+      margin-bottom: 14px;
+    }
+    li {
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 12px 0 6px;
+    }
+    .feature-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .feature-item strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .feature-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: block;
+    }
+    .highlight-box {
+      background-color: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="ver-badge">v0.2.0 最新仕様対応版</span>
+      <h1>Closed-Loop R&amp;D Workbench 利用者作業ネットワーク図＆設計アーキテクチャ解説</h1>
+      <p>人間・外部組織AI・ローカルHTMLアプリの役割分担と、入り口フリー自動補完・段階的開示UIを備えたハイブリッド・エージェント設計ガイド</p>
+    </header>
+
+    <!-- Section 0: v0.2.0 Key Upgrades -->
+    <section class="card">
+      <h2>0. v0.2.0 で進化した4つの実務サポート機能</h2>
+      <p>v0.2.0 では「ゼロベース立ち上げ（Stage 1から順行）」だけでなく、<strong>「手元CSVからの即戦術解析（Stage 4直行）」</strong>や<strong>「先行理論からの仮説構築（Stage 2直行）」</strong>のどの入り口から始めても破綻しないアーキテクチャへと刷新しました。</p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>① 段階的開示UI（スマート・アコーディオン）</strong>
+          <span>未入力セクションはコンパクトバーに折り畳まれ、クリックで専用入力モーダルが起動。入力済みセクションのみ自動展開され画面が散らかりません。</span>
+        </div>
+        <div class="feature-item">
+          <strong>② 入り口フリー自動補完（Auto-Hydration）</strong>
+          <span>Stage 1 が空でも、Stage 4 で CSV を取り込むか Stage 2 で理論式を登録するだけで、上流の特徴量（X）と範囲を自動逆生成します。</span>
+        </div>
+        <div class="feature-item">
+          <strong>③ 逆引きナビゲーション（遡及リンク）</strong>
+          <span>Stage 4 の外挿警告や Stage 5 のボトルネックランキングから「理論・FTAを点検 ↗」を押すと、該当する Stage 2 項目へ直接ジャンプします。</span>
+        </div>
+        <div class="feature-item">
+          <strong>④ 専用現象シミュレータ生成連携</strong>
+          <span>Stage 1〜3 の理論式・特徴量・FMEA/NG制約を統合した仕様プロンプトをワンクリック生成し、組織AIで単一HTMLシミュレータを作成できます。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Network Diagram -->
+    <section class="card">
+      <h2>1. 利用者作業ネットワーク図（役割分担・AI連携・PDM形式）</h2>
+      <p>利用者が自分の手を動かす領域（上段：人間＋組織AI別窓）と、ブラウザ上のローカルアプリが自動計算・構造化する領域（下段：完全ローカル・通信ゼロ）を上下のスイムレーンで整理した作業フロー図です。</p>
+      <div class="scroll-hint">※ スマホ・狭い画面では図を左右にスクロールできます →</div>
+      <div class="svg-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 605" width="100%" role="img" aria-label="Closed-Loop R&D Workbench v0.2.0 利用者作業ネットワーク図">
+          <defs>
+            <marker id="act-crit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+            <marker id="act-norm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="act-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+            </marker>
+            <marker id="act-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+            <marker id="act-ref" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Title & Legend -->
+          <text x="16" y="26" font-size="14" font-weight="bold" fill="#0f172a">Closed-Loop R&amp;D Workbench (v0.2.0) 利用者作業ネットワーク図</text>
+          
+          <line x1="655" y1="21" x2="685" y2="21" stroke="#dc2626" stroke-width="2.4" marker-end="url(#act-crit)" />
+          <text x="690" y="25" font-size="10.5" font-weight="bold" fill="#dc2626">最短戦術パス</text>
+          <line x1="772" y1="21" x2="802" y2="21" stroke="#7c3aed" stroke-width="2" marker-end="url(#act-ai)" />
+          <text x="807" y="25" font-size="10.5" font-weight="bold" fill="#7c3aed">AI活用3ステップ</text>
+          <line x1="905" y1="21" x2="935" y2="21" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#act-ref)" />
+          <text x="940" y="25" font-size="10.5" font-weight="bold" fill="#059669">逆引き＆理論補正</text>
+
+          <!-- Phase Column Headers -->
+          <rect x="82" y="40" width="168" height="24" rx="4" fill="#e2e8f0" />
+          <text x="166" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">STEP 1：スタート選択</text>
+
+          <rect x="260" y="40" width="195" height="24" rx="4" fill="#d1fae5" />
+          <text x="357" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">STEP 2：調査・公知理論モデル化</text>
+
+          <rect x="465" y="40" width="200" height="24" rx="4" fill="#e0f2fe" />
+          <text x="565" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">STEP 3：戦術予測＆弱点特定</text>
+
+          <rect x="675" y="40" width="165" height="24" rx="4" fill="#e0f2fe" />
+          <text x="757" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">STEP 4：実験条件決定</text>
+
+          <rect x="850" y="40" width="176" height="24" rx="4" fill="#fef08a" />
+          <text x="938" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">STEP 5：実験・還流・補正</text>
+
+          <!-- ================= SWIMLANE 1: USER + EXTERNAL AI (TOP) ================= -->
+          <rect x="14" y="70" width="1012" height="225" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" />
+          <rect x="14" y="70" width="58" height="225" rx="8" fill="#7c3aed" />
+          <text x="43" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff" transform="rotate(-90 43 182)">利用者がやること（人間 ＋ 組織AI別窓）</text>
+
+          <!-- User Node 1A: Start A -->
+          <rect x="86" y="82" width="160" height="62" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+          <text x="94" y="97" font-size="9.5" font-weight="bold" fill="#dc2626">START A：手元データ有</text>
+          <text x="166" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Stage 4へ直行＆CSV投入</text>
+          <text x="166" y="130" text-anchor="middle" font-size="9.5" fill="#475569">既存データ(X, Y)を選択</text>
+
+          <!-- User Node 1B: Start B & C -->
+          <rect x="86" y="160" width="160" height="122" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+          <rect x="86" y="160" width="160" height="18" rx="4" fill="#ede9fe" />
+          <text x="93" y="173" font-size="9.5" font-weight="bold" fill="#5b21b6">START B/C：新規・理論先行</text>
+          <text x="166" y="193" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">モーダルでテーマ/理論入力</text>
+          <text x="166" y="209" text-anchor="middle" font-size="9.5" fill="#7c3aed" font-weight="bold">【AI活用①】先行技術・理論調査</text>
+          <text x="166" y="224" text-anchor="middle" font-size="9.5" fill="#475569">別窓AIで文献・支配方程式・</text>
+          <text x="166" y="238" text-anchor="middle" font-size="9.5" fill="#475569">適用限界を調査し[S1-2]へ貼付</text>
+          <text x="166" y="255" text-anchor="middle" font-size="9.5" fill="#059669" font-weight="bold">※新規事業はS1〜2のみで完結可</text>
+
+          <!-- User Node 2: AI Modeling -->
+          <rect x="266" y="155" width="183" height="127" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+          <rect x="266" y="155" width="183" height="18" rx="4" fill="#ede9fe" />
+          <text x="273" y="168" font-size="9.5" font-weight="bold" fill="#5b21b6">【AI活用②】公知理論モデル化</text>
+          <text x="357" y="188" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">公知理論のみで骨格構築</text>
+          <text x="357" y="204" text-anchor="middle" font-size="9.5" fill="#475569">・S4から専用シミュレータ生成</text>
+          <text x="357" y="218" text-anchor="middle" font-size="9.5" fill="#475569">・極端条件で物理的直感検証</text>
+          <text x="357" y="232" text-anchor="middle" font-size="9.5" fill="#475569">・FTA要因タグ＆FMEA(S/O/D)</text>
+          <text x="357" y="248" text-anchor="middle" font-size="9.5" fill="#b91c1c" font-weight="bold">※自社生データはAIへ渡さない</text>
+
+          <!-- User Node 3: Check Cockpit -->
+          <rect x="472" y="82" width="186" height="92" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+          <text x="480" y="97" font-size="9.5" font-weight="bold" fill="#dc2626">戦術判断（S4〜S5）</text>
+          <text x="565" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">条件探索＆ボトルネック確認</text>
+          <text x="565" y="130" text-anchor="middle" font-size="9.5" fill="#475569">・スライダーで予測値(Y)とCI確認</text>
+          <text x="565" y="144" text-anchor="middle" font-size="9.5" fill="#475569">・違和感時は逆引きリンクでS2点検</text>
+          <text x="565" y="158" text-anchor="middle" font-size="9.5" fill="#475569">・配布用HTMLを実験担当へ共有</text>
+
+          <!-- User Node 4: Select DoE -->
+          <rect x="680" y="82" width="155" height="92" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+          <text x="688" y="97" font-size="9.5" font-weight="bold" fill="#dc2626">実験計画確定（S6）</text>
+          <text x="757" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">実験数(N)と比率を指定</text>
+          <text x="757" y="130" text-anchor="middle" font-size="9.5" fill="#475569">・空白補完 vs 要求達成の重み</text>
+          <text x="757" y="144" text-anchor="middle" font-size="9.5" fill="#475569">・推奨条件リスト＆方針書確定</text>
+
+          <!-- User Node 5A: Lab Experiment -->
+          <rect x="855" y="82" width="164" height="82" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+          <rect x="855" y="82" width="164" height="18" rx="4" fill="#fef08a" />
+          <text x="862" y="95" font-size="9.5" font-weight="bold" fill="#854d0e">物理実験・評価の実施</text>
+          <text x="937" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">ラボ実験＆実測CSV記録</text>
+          <text x="937" y="130" text-anchor="middle" font-size="9.5" fill="#475569">・推奨条件を実機/ラボで検証</text>
+          <text x="937" y="144" text-anchor="middle" font-size="9.5" fill="#475569">・失敗/NGデータもCSV化</text>
+
+          <!-- User Node 5B: AI Step 3 (Re-analysis & Theory Correction) -->
+          <rect x="855" y="176" width="164" height="108" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+          <rect x="855" y="176" width="164" height="18" rx="4" fill="#ede9fe" />
+          <text x="862" y="189" font-size="9.5" font-weight="bold" fill="#5b21b6">【AI活用③】残差再分析・補正</text>
+          <text x="937" y="208" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">理論とのズレを再分析</text>
+          <text x="937" y="223" text-anchor="middle" font-size="9.5" fill="#475569">・残差傾向を一般化してAI相談</text>
+          <text x="937" y="237" text-anchor="middle" font-size="9.5" fill="#475569">・未考慮の副反応/律速を再調査</text>
+          <text x="937" y="251" text-anchor="middle" font-size="9.5" fill="#059669" font-weight="bold">・公知理論パラメータを補正</text>
+          <text x="937" y="268" text-anchor="middle" font-size="9.5" fill="#15803d" font-weight="bold">→ 目標達成でGOAL(JSON保存)</text>
+
+          <!-- ================= SWIMLANE 2: LOCAL APP (BOTTOM) ================= -->
+          <rect x="14" y="308" width="1012" height="225" rx="8" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" />
+          <rect x="14" y="308" width="58" height="225" rx="8" fill="#0284c7" />
+          <text x="43" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff" transform="rotate(-90 43 420)">アプリがやること（完全ローカル・通信ゼロ）</text>
+
+          <!-- App Node 1: Data Init / Reset -->
+          <rect x="86" y="325" width="160" height="118" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" />
+          <text x="94" y="340" font-size="9.5" font-weight="bold" fill="#0369a1">Auto-Hydration（自動補完）</text>
+          <text x="166" y="358" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">CSV/理論からの上流逆生成</text>
+          <text x="166" y="374" text-anchor="middle" font-size="9.5" fill="#475569">・CSV列からS1特徴量・範囲生成</text>
+          <text x="166" y="389" text-anchor="middle" font-size="9.5" fill="#475569">・理論式範囲からX1〜Xn補完</text>
+          <text x="166" y="404" text-anchor="middle" font-size="9.5" fill="#475569">・旧JSONスキーマ自動互換移行</text>
+          <text x="166" y="419" text-anchor="middle" font-size="9.5" fill="#475569">・CSP通信遮断で機密保護</text>
+
+          <!-- App Node 2: Structure & FMEA -->
+          <rect x="266" y="325" width="183" height="192" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+          <text x="274" y="340" font-size="9.5" font-weight="bold" fill="#047857">構造化・依存関係整理 (S1〜3)</text>
+          <text x="357" y="358" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">機能系統図＆FTA/FMEA展開</text>
+          <text x="357" y="374" text-anchor="middle" font-size="9.5" fill="#475569">・AI貼付表から文献/要求自動展開</text>
+          <text x="357" y="389" text-anchor="middle" font-size="9.5" fill="#475569">・製品機能系統図＆特徴量表生成</text>
+          <text x="357" y="404" text-anchor="middle" font-size="9.5" fill="#475569">・IEC 61025 親ゲートFTA描画</text>
+          <text x="357" y="419" text-anchor="middle" font-size="9.5" fill="#475569">・重複ガード＆RPN自動計算</text>
+          <text x="357" y="434" text-anchor="middle" font-size="9.5" fill="#475569">・親削除時のカスケード整合</text>
+          <rect x="276" y="452" width="163" height="52" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1" />
+          <text x="357" y="468" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">【逆引きジャンプ先 (S2)】</text>
+          <text x="357" y="483" text-anchor="middle" font-size="9" fill="#334155">S4警告・S5ボトルネックから</text>
+          <text x="357" y="496" text-anchor="middle" font-size="9" fill="#334155">該当理論・FTAを青枠ハイライト</text>
+
+          <!-- App Node 3: Regression & Gap Map -->
+          <rect x="472" y="325" width="186" height="192" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
+          <text x="480" y="340" font-size="9.5" font-weight="bold" fill="#0369a1">数理計算・欠損診断 (S4〜5)</text>
+          <text x="565" y="358" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">モデル同定＆空白領域可視化</text>
+          <text x="565" y="374" text-anchor="middle" font-size="9.5" fill="#475569">・リッジ回帰/理論式との残差算出</text>
+          <text x="565" y="389" text-anchor="middle" font-size="9.5" fill="#475569">・±95%信頼区間＆外挿警告判定</text>
+          <text x="565" y="404" text-anchor="middle" font-size="9.5" fill="#475569">・3層パリティ図(引用/自社/欠損)</text>
+          <text x="565" y="419" text-anchor="middle" font-size="9.5" fill="#475569">・2D格子密度マップ(空白特定)</text>
+          <text x="565" y="434" text-anchor="middle" font-size="9.5" fill="#475569">・ボトルネック優先順位付け</text>
+          <text x="565" y="449" text-anchor="middle" font-size="9.5" fill="#475569">・専用シミュレータ仕様AIプロンプト</text>
+
+          <!-- App Node 4: DoE Generator -->
+          <rect x="680" y="325" width="155" height="192" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
+          <text x="688" y="340" font-size="9.5" font-weight="bold" fill="#0369a1">実験計画自動生成 (S6)</text>
+          <text x="757" y="358" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">目的別DoE＆方針書出力</text>
+          <text x="757" y="374" text-anchor="middle" font-size="9.5" fill="#475569">・空間分散を考慮しN点抽出</text>
+          <text x="757" y="389" text-anchor="middle" font-size="9.5" fill="#475569">・[A]欠損領域補完条件</text>
+          <text x="757" y="404" text-anchor="middle" font-size="9.5" fill="#475569">・[B]故障境界・仮説検証</text>
+          <text x="757" y="419" text-anchor="middle" font-size="9.5" fill="#475569">・[C]要求達成・実証条件</text>
+          <text x="757" y="434" text-anchor="middle" font-size="9.5" fill="#475569">・実験検討方針書(MD)出力</text>
+
+          <!-- App Node 5: Re-fit & History -->
+          <rect x="855" y="325" width="164" height="192" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" />
+          <text x="863" y="340" font-size="9.5" font-weight="bold" fill="#0369a1">実測還流・履歴記録</text>
+          <text x="937" y="358" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">CSV累積マージ＆再同定</text>
+          <text x="937" y="374" text-anchor="middle" font-size="9.5" fill="#475569">・理論値 vs 実測値の残差更新</text>
+          <text x="937" y="389" text-anchor="middle" font-size="9.5" fill="#475569">・RMSE/RPN/達成率の推移記録</text>
+          <text x="937" y="404" text-anchor="middle" font-size="9.5" fill="#475569">・単一Project JSON保存</text>
+          <rect x="865" y="435" width="144" height="68" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+          <text x="937" y="456" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">GOAL：開発・調査完了</text>
+          <text x="937" y="473" text-anchor="middle" font-size="9.5" fill="#166534">要求(Y)達成＆補正済モデル</text>
+          <text x="937" y="488" text-anchor="middle" font-size="9.5" fill="#166534">を資産化(JSON/単体HTML)</text>
+
+          <!-- ================= ARROWS (FLOWS & HANDOFFS) ================= -->
+          <!-- Start A -> App Node 1 -> App Node 3 (Direct Tactical Path) -->
+          <line x1="166" y1="144" x2="166" y2="321" stroke="#dc2626" stroke-width="2" marker-end="url(#act-crit)" />
+          <path d="M 246 375 L 468 375" stroke="#dc2626" stroke-width="2.2" marker-end="url(#act-crit)" />
+          <text x="357" y="318" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">最短パス（CSV取込でS1自動補完＆即シミュレーションへ）</text>
+
+          <!-- Start B/C -> AI Step 1 -> App Node 2 -> AI Step 2 -->
+          <line x1="246" y1="220" x2="262" y2="220" stroke="#7c3aed" stroke-width="2" marker-end="url(#act-ai)" />
+          <line x1="335" y1="282" x2="335" y2="321" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#act-ai)" />
+          <line x1="380" y1="325" x2="380" y2="286" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#act-ai)" />
+
+          <!-- AI Step 2 -> App Node 3 (Theoretical Model Handoff) -->
+          <path d="M 449 218 L 460 218 L 460 350 L 468 350" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#act-ai)" />
+
+          <!-- App Node 3 <-> User Node 3 (Tactical Simulation) -->
+          <line x1="545" y1="325" x2="545" y2="178" stroke="#dc2626" stroke-width="2" marker-end="url(#act-crit)" />
+          <line x1="585" y1="174" x2="585" y2="321" stroke="#475569" stroke-width="1.5" marker-end="url(#act-norm)" />
+
+          <!-- Reverse Lookup: User Node 3 -> App Node 2 (Reverse Lookup Panel) -->
+          <path d="M 472 135 L 456 135 L 456 478 L 443 478" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,2" fill="none" marker-end="url(#act-ref)" />
+
+          <!-- Tactical -> DoE -> Lab -->
+          <line x1="658" y1="128" x2="676" y2="128" stroke="#dc2626" stroke-width="2" marker-end="url(#act-crit)" />
+          <line x1="757" y1="174" x2="757" y2="321" stroke="#dc2626" stroke-width="2" marker-end="url(#act-crit)" />
+          <path d="M 835 375 L 844 375 L 844 123 L 851 123" stroke="#dc2626" stroke-width="2.2" fill="none" marker-end="url(#act-crit)" />
+
+          <!-- Lab -> App Node 5 (CSV Feedback) -->
+          <line x1="937" y1="164" x2="937" y2="172" stroke="#475569" stroke-width="1.6" marker-end="url(#act-norm)" />
+          <path d="M 1019 123 L 1030 123 L 1030 375 L 1023 375" stroke="#0284c7" stroke-width="2" fill="none" marker-end="url(#act-fb)" />
+
+          <!-- App Node 5 -> App Node 3 (Loop 1: Re-fit) -->
+          <path d="M 937 517 L 937 552 L 565 552 L 565 521" stroke="#0284c7" stroke-width="2" fill="none" marker-end="url(#act-fb)" />
+          <text x="750" y="546" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">ループ①（データ更新）：実測CSVを還流し、予測モデルと空白マップを自動更新</text>
+
+          <!-- App Node 5 -> User Node 5B (AI Step 3) -> App Node 2 (Loop 2: Theory Correction) -->
+          <path d="M 855 415 L 846 415 L 846 230 L 851 230" stroke="#7c3aed" stroke-width="1.8" fill="none" marker-end="url(#act-ai)" />
+          <path d="M 937 284 L 937 578 L 357 578 L 357 521" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#act-ref)" />
+          <text x="645" y="572" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">ループ②（立ち止まり振り返り・AI活用③）：理論との残差をAIと再分析し、公知理論・FTA/FMEAを補正</text>
+        </svg>
+      </div>
+
+      <h3>利用者向けガイド：役割分担と3つのAI活用ポイント</h3>
+      <ul>
+        <li><strong>利用者とアプリの明確な役割分担（セキュリティと効率の両立）：</strong>
+          <ul>
+            <li><strong>上段（利用者 ＋ 組織AI別窓）：</strong>テーマ設定、先行技術・公知理論の調査、物理化学的直感による違和感チェック、実際のラボ実験、および理論とのズレ（残差）の再分析を担います。組織AIへ渡すのは「一般化したテーマ・公知理論・残差の傾向」のみに留めます。</li>
+            <li><strong>下段（ローカルHTMLアプリ）：</strong>通信を一切行わないブラウザ内環境で、自社実験CSVの保護、自動補完（Auto-Hydration）、機能系統図・FTA・FMEAの構造化、数理モデルのフィッティング、データ欠損領域の可視化、次の実験計画（DoE）生成を一手に引き受けます。</li>
+          </ul>
+        </li>
+        <li><strong>AI活用の3つのタイミング（紫枠）：</strong>
+          <ul>
+            <li><strong>【AI活用①】先行技術・理論調査（STEP 1〜2）：</strong><code>[S1-1]</code> モーダルからテーマと後工程制約を入力してプロンプトを起動し、組織AIの回答表を <code>[S1-2]</code> へ貼り付けるだけで先行文献と要求候補へ自動展開します。</li>
+            <li><strong>【AI活用②】公知理論からのモデル化＆専用シミュレータ生成（STEP 2〜4）：</strong>Stage 1〜3 で整理した操作因子・理論式・FMEA/NG制約を統合した設計仕様プロンプトを Stage 4 <code>[S4-3]</code> から起動し、組織AIで現象特化型の単一HTMLシミュレーターを生成できます。</li>
+            <li><strong>【AI活用③】残差再分析・公知理論補正（STEP 5）：</strong>実験結果と理論予測に大きなズレ（残差）が出たとき、立ち止まって「未考慮の副反応や律速段階がないか」をAIと再分析し、公知理論のパラメータを補正します。</li>
+          </ul>
+        </li>
+        <li><strong>3つのSTARTと双方向ループ：</strong>すでに手元データがある場合は <strong>START A</strong> から赤太線（最短戦術パス）で Stage 4 へ直行でき、CSV取込と同時に Stage 1 特徴量も自動補完されます。さらに戦術判断中に外挿警告やボトルネックが見つかった際は、緑破線の<strong>逆引きナビゲーション（<code>[理論・FTAを点検 ↗]</code>）</strong>でワンクリック遡及できます。</li>
+      </ul>
+    </section>
+
+    <!-- Section 2: Modern AI Architecture Comparison -->
+    <section class="card">
+      <h2>2. 現代のAIエージェント開発・バイブコーディングとの共通点と進化</h2>
+      <p>今回のワークベンチの設計は、現代の「AIエージェント・自律ループ・バイブコーディング」と本質的な構造（アーキテクチャ）が極めて類似しつつ、<strong>「誰が自律的にループを回し、どこに制御権（ガードレール）を置くか」</strong>をR&amp;D現場向けに進化させた設計になっています。</p>
+
+      <h3>驚くほど類似している3つのポイント</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">領域</th>
+            <th style="width:36%;">現代のAI開発トレンド</th>
+            <th style="width:40%;">今回のワークベンチ設計との共通点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>エージェント的ワークフロー</strong><br>(Agentic Workflow)</td>
+            <td>1回のプロンプトで答えを出させず、「調査 → 計画 → 実行 → 検証 → 修正」のループを回して精度を高める手法。</td>
+            <td><strong>Stage 1〜6の閉ループ構造</strong>そのもの。特に「戦術コックピット（実行）→ 違和感・残差 → 逆引きリンクで背景理論・先行調査へ立ち止まって振り返り（反省・修正）」は、AIエージェントの <strong>Reflection（自己省察）ループ</strong> と全く同じ構造。</td>
+          </tr>
+          <tr>
+            <td><strong>オーケストレーション＆ツール利用</strong><br>(Tool Use / Routing)</td>
+            <td>司令塔が状況に応じて「検索ツール」「計算機」「コード実行」などの専門ツールを呼び分け、結果を統合する設計。</td>
+            <td>ワークベンチが「状態管理（Project JSON）」の司令塔となり、<strong>「調査・理論モデル化・専用シミュレータ生成・残差再分析は外部の組織AIへ振り、数理計算・CSV統合はローカルエンジンへ振る」</strong>という役割分担（ルーティング）を行っている点。</td>
+          </tr>
+          <tr>
+            <td><strong>バイブコーディング</strong><br>(Vibe Coding)</td>
+            <td>人間が細かな構文を書かず、自然言語で意図や違和感を伝えてAIにコード（アプリ）を実装・修正させる開発スタイル。</td>
+            <td>Stage 4 <code>[S4-3]</code> から<strong>AIに現象特化型シミュレータHTMLを丸ごと生成させる導線</strong>に直結している点。上流仕様（Stage 1〜3）を構造化して渡すことで、対話ベースの開発スピードをR&amp;Dシミュレーションに活かしている。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>決定的に異なる（そしてR&amp;D向けに進化させた）3つのポイント</h3>
+      <p>流行の「全自動AIエージェント」や「無制限なバイブコーディング」をそのまま研究開発（R&amp;D）に持ち込むと大事故になります。今回の設計は、その弱点を意図的に潰す構造になっています。</p>
+      <ul>
+        <li><strong>① 「AIの全自動暴走」を許さない Human-in-the-Loop（人間中心の統制）：</strong>一般的なAIエージェントは「AIが勝手にループを回し続ける」ことを目指しますが、R&amp;Dでは物理実験のコストや安全リスクがあり、AIのハルシネーション（ご都合主義な帳尻合わせ）が命取りになります。そのため、AIは「別窓での調査・骨格生成・残差の仮説出し」までに留め、意思決定・実測データの扱い・次の実験条件の確定は必ず人間とローカル数理エンジンが握る設計（CSP通信遮断による物理的隔離）にしています。</li>
+        <li><strong>② 「コードが動けばOK」のバイブコーディングに対する「物理法則・反証可能性の縛り」：</strong>通常のバイブコーディングは「見た目が動けば合格」になりがちですが、科学シミュレーションではAIが目標値に合うよう裏で勝手に数値を補正（帳尻合わせ）する癖があります。Stage 1〜3で人間が整理した「支配方程式・適用限界・NG制約条件・FMEAリスク」を設計仕様書としてAIに渡すことで、バイブコーディングの爆発力（実装スピード）を活かしつつ、物理化学的妥当性を強制しています。</li>
+        <li><strong>③ 「状態（コンテキスト）の外部構造化」：</strong>長いチャットだけで開発や探究を続けると、AIは過去の前提や制約を忘れて文脈が破綻します。機能系統図・FTA・FMEA・理論式・CSV・履歴を単一の <strong>Project JSON</strong>（後方互換マイグレーション対応）に構造化して保持することで、チャットのスレッドが変わっても、あるいはAIを使わずにローカルだけで動かしても、思考の文脈が一切失われない「外部記憶装置」を備えています。</li>
+      </ul>
+
+      <div class="highlight-box">
+        <strong>まとめ：</strong>今回の設計は、<strong>「バイブコーディングのスピード感と、AIエージェントの『計画・実行・振り返りループ』を取り入れつつ、R&amp;D現場で必須となる『情報漏洩ゼロ』と『物理法則の厳密さ（AIの帳尻合わせ防止）』のガードレールをはめた、人間主導型のハイブリッド・エージェント設計」</strong>と言えます。
+      </div>
+    </section>
+
+    <footer>
+      Closed-Loop R&amp;D Workbench (v0.2.0) Architecture &amp; User Workflow Guide
+    </footer>
+  </div>
+</body>
+</html>
