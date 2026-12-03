@@ -10,6 +10,7 @@
 {{INCLUDE:styles/01_base.css}}
 {{INCLUDE:styles/02_components.css}}
 {{INCLUDE:styles/03_diagrams.css}}
+{{INCLUDE:styles/04_accordion_modal.css}}
   </style>
 </head>
 <body>
@@ -72,6 +73,17 @@
     </section>
   </main>
 
+<div id="globalInputModal" class="ui-modal-backdrop" onclick="if(event.target===this) closeInputModal()">
+  <div class="ui-modal-dialog" role="dialog" aria-modal="true">
+    <div class="ui-modal-head">
+      <h3 id="globalModalTitle">データ入力</h3>
+      <button type="button" class="btn-xs" onclick="closeInputModal()">✕ 閉じる</button>
+    </div>
+    <div id="globalModalBody" class="ui-modal-body"></div>
+    <div id="globalModalFoot" class="ui-modal-foot"></div>
+  </div>
+</div>
+  
   <script>
 {{INCLUDE:js/core/01_state.js}}
 {{INCLUDE:js/core/02_presets.js}}
@@ -79,6 +91,7 @@
 {{INCLUDE:js/core/04_math_ridge.js}}
 {{INCLUDE:js/core/05_ui_helpers.js}}
 {{INCLUDE:js/core/06_ai_bridge.js}}
+{{INCLUDE:js/core/07_modal_accordion.js}}
 {{INCLUDE:js/stage1/s1_ai_bridge.js}}
 {{INCLUDE:js/stage1/s1_req_extract.js}}
 {{INCLUDE:js/stage1/s1_func_tree.js}}

@@ -58,10 +58,10 @@ function confirmStage1AndGoStage2() {
 
 function renderStage1() {
   initS1AiBridge();
-  const domEl = document.getElementById("s1DomainInput");
-  const postEl = document.getElementById("s1PostProcInput");
-  if (domEl && domEl.value !== state.meta.domain) domEl.value = state.meta.domain || "";
-  if (postEl && postEl.value !== state.meta.postProcess) postEl.value = state.meta.postProcess || "";
+  const domSpan = document.getElementById("s1DomainSummaryText");
+  const postSpan = document.getElementById("s1PostSummaryText");
+  if (domSpan) domSpan.textContent = state.meta.domain || "未設定";
+  if (postSpan) postSpan.textContent = state.meta.postProcess || "未設定";
 
   const badge = document.getElementById("s1ConfirmBadge");
   if (badge) {
@@ -73,33 +73,33 @@ function renderStage1() {
   if (refBox) {
     refBox.innerHTML = state.stage1.references.length
       ? state.stage1.references.map((r, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e2e8f0;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #e2e8f0;font-size:12px;">
           <div>
             <span class="badge b-info">${escapeHtml(r.category)}</span>
             ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:600;color:var(--accent);">${escapeHtml(r.title)} ↗</a>` : `<strong>${escapeHtml(r.title)}</strong>`}
           </div>
           <button type="button" class="btn-xs btn-danger" onclick="removeReferenceItem(${i})">削除</button>
         </div>`).join("")
-      : `<div style="color:var(--muted);font-size:12px;">文献未登録です。上の欄から追加できます。</div>`;
+      : `<div style="color:var(--muted);font-size:12px;">文献未登録です。AI調査結果を貼り付けるか「＋ 文献・資料を手動登録」から追加できます。</div>`;
   }
 
   const candTbl = document.getElementById("s1CandidateTable");
   if (candTbl) {
-    candTbl.innerHTML = `<thead><tr><th>優先</th><th>出典区分</th><th>要求候補</th><th>指標/目安</th><th>操作</th></tr></thead><tbody>` +
+    candTbl.innerHTML = `<thead><tr><th>優先</th><th>出典</th><th>要求候補（AI調査結果）</th><th>指標/目安</th><th>選択</th></tr></thead><tbody>` +
       (state.stage1.reqCandidates.length
         ? state.stage1.reqCandidates.map((c, i) => `<tr>
             <td>★${c.priority}</td>
             <td><span class="badge b-info">${escapeHtml(c.sourceType)}</span></td>
-            <td><strong>${escapeHtml(c.title)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(c.rationale)}</div></td>
+            <td><strong>${escapeHtml(c.title)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(c.rationale || "")}</div></td>
             <td>${escapeHtml(c.metric)}: ${c.target}±${c.tol}</td>
-            <td><button type="button" class="btn-xs btn-primary" onclick="adoptCandidateRequirement(${i})">採用</button></td>
+            <td>${c.adopted ? `<span class="badge b-ok">採用済</span>` : `<button type="button" class="btn-xs btn-primary" onclick="adoptCandidateRequirement(${i})">採用</button>`}</td>
           </tr>`).join("")
-        : `<tr><td colspan="5" style="color:var(--muted);">「ローカル観点抽出」または「AIブリッジ」で要求候補を抽出してください。</td></tr>`) + `</tbody>`;
+        : `<tr><td colspan="5" style="color:var(--muted);">「＋ AI調査結果を貼り付け」を押して、AIの調査結果テキストを取り込んでください。</td></tr>`) + `</tbody>`;
   }
 
   const reqTbl = document.getElementById("s1ReqConfirmedTable");
   if (reqTbl) {
-    reqTbl.innerHTML = `<thead><tr><th>ID</th><th>要求事項</th><th>評価指標</th><th>目標±許容</th><th>操作</th></tr></thead><tbody>` +
+    reqTbl.innerHTML = `<thead><tr><th>ID</th><th>選択済み要求事項</th><th>評価指標</th><th>目標±許容</th><th>操作</th></tr></thead><tbody>` +
       (state.stage1.requirements.length
         ? state.stage1.requirements.map((r, i) => `<tr>
             <td><strong>${escapeHtml(r.id)}</strong></td>
@@ -108,14 +108,14 @@ function renderStage1() {
             <td>${r.target} ± ${r.tol}</td>
             <td><button type="button" class="btn-xs btn-danger" onclick="removeConfirmedRequirement(${i})">削除</button></td>
           </tr>`).join("")
-        : `<tr><td colspan="5" style="color:var(--muted);">確定要求がありません。</td></tr>`) + `</tbody>`;
+        : `<tr><td colspan="5" style="color:var(--muted);">上の[S1-2]で「採用」を押すか、「＋ 要求手入力」で追加してください。</td></tr>`) + `</tbody>`;
   }
 
   const treeBox = document.getElementById("s1FuncTreeContainer");
   if (treeBox) {
     treeBox.innerHTML = state.stage1.funcTree.length
       ? renderFuncTreeHtml(null, 0)
-      : `<div style="color:var(--muted);font-size:12px;">要求を確定すると製品機能系統図が自動生成されます。</div>`;
+      : `<div style="color:var(--muted);font-size:12px;">左の「要求を確定して機能系統図・特徴量を自動生成」を押すと展開されます。</div>`;
   }
 
   const featTbl = document.getElementById("s1FeatureTable");

@@ -23,7 +23,7 @@ function recordIterationSnapshot() {
   const maxRpn = state.stage3.fmea.reduce((m, f) => Math.max(m, Number(f.rpn) || 0), 0);
   const passRate = data.length ? Math.round((passCount / data.length) * 100) : 0;
 
-  state.stage2.history.push({
+  ((snapObj) => { const _histIdx = state.stage2.history.findIndex(h => Number(h.iter) === Number(snapObj.iter)); if (_histIdx >= 0) state.stage2.history[_histIdx] = snapObj; else state.stage2.history.push(snapObj); })({
     iteration: state.meta.iteration,
     rmse,
     maxRpn,

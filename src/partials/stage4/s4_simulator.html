@@ -1,16 +1,22 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S4-2] リアルタイム因子シミュレータ ＆ トレードオフ/NG領域判定</h2>
-    <span id="s4ExtrapolationBadge" class="badge b-ok">内挿領域</span>
+<div id="sec-s4-sim" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s4-sim', 's4_csv_upload')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S4-2] リアルタイム因子シミュレータ ＆ トレードオフ/NG領域判定</span>
+      <span class="smart-section-summary"></span>
+    </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div class="grid-2">
-    <div id="s4SimSlidersBox"></div>
-    <div>
-      <table>
-        <thead><tr><th>評価指標</th><th>予測値 / 判定</th></tr></thead>
-        <tbody id="s4SimKpiBody"></tbody>
-      </table>
-      <div id="s4SimWarnBox" style="margin-top:8px;"></div>
+  <div class="smart-section-body">
+    <div class="grid-2">
+      <div id="s4SliderContainer"></div>
+      <div>
+        <table>
+          <thead><tr><th>評価指標</th><th>予測値 / 判定</th></tr></thead>
+          <tbody id="s4SimKpiBody"></tbody>
+        </table>
+        <div id="s4SimWarningBox" style="margin-top:8px;"></div>
+      </div>
     </div>
   </div>
 </div>

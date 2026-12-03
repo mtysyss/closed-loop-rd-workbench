@@ -53,6 +53,20 @@ def security_audit(html_text: str) -> None:
         raise SystemExit(1)
 
 
+def verify_bundled_html(html_text: str) -> None:
+    import re, subprocess, shutil, tempfile
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", html_text, flags=re.DOTALL | re.IGNORECASE)
+    if len(scripts) != 1:
+        raise RuntimeError(f"スクリプトタグ数が不正です（検出数={len(scripts)}）。")
+    if shutil.which("node"):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=True) as tf:
+            tf.write(scripts[0])
+            tf.flush()
+            res = subprocess.run(["node", "--check", tf.name], capture_output=True, text=True)
+            if res.returncode != 0:
+                raise RuntimeError(f"JavaScript 構文エラー検出:\n{res.stderr}")
+
+
 def main() -> None:
     if not ENTRY_HTML.exists():
         raise FileNotFoundError(f"エントリーHTMLが見つかりません: {ENTRY_HTML}")
@@ -60,6 +74,7 @@ def main() -> None:
     raw_html = ENTRY_HTML.read_text(encoding="utf-8")
     bundled_html = resolve_includes(raw_html, SRC_DIR)
     security_audit(bundled_html)
+    verify_bundled_html(bundled_html)
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_HTML.write_text(bundled_html, encoding="utf-8", newline="\n")

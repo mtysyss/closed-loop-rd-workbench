@@ -1,57 +1,61 @@
-/**
- * 企業向け情報漏洩対策 AIブリッジモジュール
- * - APIキー不要・外部通信ゼロ（connect-src 'none' 準拠）
- * - 組織アカウントでログイン済みのWeb AIを別ウィンドウで起動し、抽象化プロンプトをクリップボードへコピー
- */
-const AIBridge = (() => {
-  const STORAGE_KEY = "rd_workbench_ai_provider_v1";
-  const PROVIDERS = {
-    gemini: { label: "Google Gemini (Workspace / Web)", url: "https://gemini.google.com/app" },
-    copilot: { label: "Microsoft Copilot (M365 / Web)", url: "https://m365.cloud.microsoft/chat" },
-    chatgpt: { label: "ChatGPT (Enterprise / Web)", url: "https://chatgpt.com/" },
+const AIBridge = {
+  STORAGE_KEY: "closed_loop_rd_ai_bridge_v1",
+  PROVIDERS: {
+    gemini: { label: "Google Gemini", url: "https://gemini.google.com/app" },
+    copilot: { label: "Microsoft Copilot", url: "https://m365.cloud.microsoft/chat" },
+    chatgpt: { label: "ChatGPT", url: "https://chatgpt.com/" },
     custom: { label: "社内専用AI / カスタムURL", url: "" }
-  };
-
-  function loadConfig() {
+  },
+  loadConfig() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { provider: "gemini", customUrl: "" };
-    } catch (_) {
+      return Object.assign({ provider: "gemini", customUrl: "" }, JSON.parse(localStorage.getItem(this.STORAGE_KEY) || "{}"));
+    } catch (e) {
       return { provider: "gemini", customUrl: "" };
     }
-  }
-
-  function saveConfig(provider, customUrl = "") {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ provider, customUrl }));
-  }
-
-  async function copyToClipboard(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch (_) {}
-    }
+  },
+  saveConfig(provider, customUrl) {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify({ provider, customUrl }));
+  },
+  copyTextSync(text) {
+    let ok = false;
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
-    ta.style.opacity = "0";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
-    const ok = document.execCommand("copy");
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
     document.body.removeChild(ta);
     return ok;
-  }
-
-  async function launchPrompt(promptText) {
-    const cfg = loadConfig();
-    const targetUrl = cfg.provider === "custom" ? cfg.customUrl : (PROVIDERS[cfg.provider]?.url || PROVIDERS.gemini.url);
-    const copied = await copyToClipboard(promptText);
-    if (targetUrl) {
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
+  },
+  async launchPrompt(promptText) {
+    const cfg = this.loadConfig();
+    let targetUrl = this.PROVIDERS[cfg.provider]?.url || "";
+    if (cfg.provider === "custom") targetUrl = (cfg.customUrl || "").trim();
+    if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
+      alert("カスタムAIのURL（https://...）を正しく設定してください。");
+      return { copied: false, targetUrl: "", promptText };
     }
-    return { copied, targetUrl };
-  }
 
-  return { PROVIDERS, loadConfig, saveConfig, launchPrompt };
-})();
+    // フォーカスが別タブへ移る前に、同期コピー + Clipboard API の両方で確実にコピーする
+    let copied = this.copyTextSync(promptText);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(promptText);
+        copied = true;
+      } catch (e) {
+        // file:// 等で拒否された場合は sync コピーの結果を維持
+      }
+    }
+
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+    return { copied, targetUrl, promptText };
+  }
+};

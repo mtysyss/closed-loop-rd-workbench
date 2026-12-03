@@ -44,3 +44,24 @@ function resetScrollBoxHeight(boxId) {
     localStorage.setItem(BOX_HEIGHT_STORAGE_KEY, JSON.stringify(cur));
   } catch (_) {}
 }
+
+function jumpToUpstreamReview(targetStage, keyword) {
+  if (typeof switchStage === "function") {
+    switchStage(targetStage);
+  }
+  setTimeout(() => {
+    const kw = String(keyword || "").trim();
+    if (!kw) return;
+    const container = document.getElementById(`stage${targetStage}View`) || document.body;
+    const rows = container.querySelectorAll("tr, .tree-node, .card, .smart-section");
+    for (const el of rows) {
+      if (el.textContent && el.textContent.includes(kw)) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        const prevOutline = el.style.outline;
+        el.style.outline = "2px solid #2563eb";
+        setTimeout(() => { el.style.outline = prevOutline; }, 2200);
+        break;
+      }
+    }
+  }, 120);
+}

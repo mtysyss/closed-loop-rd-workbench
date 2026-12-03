@@ -37,7 +37,7 @@ function generateTheoryTemplatesFromFeatures() {
   }
   picked.forEach(f => {
     if (!state.stage2.theories.some(t => t.featureId === f.id)) {
-      state.stage2.theories.push({
+      const _newTh = ({
         id: "TH-" + (state.stage2.theories.length + 1),
         featureId: f.id,
         name: `${f.name}に関する支配理論・経験則`,
@@ -45,9 +45,12 @@ function generateTheoryTemplatesFromFeatures() {
         validRange: `${f.min} 〜 ${f.max} ${f.unit}`,
         notes: state.meta.theoryCondition || "成立範囲外での副反応・劣化制約を確認"
       });
+  state.stage2.theories.push(_newTh);
+  if (typeof autoHydrateFromTheory === 'function') autoHydrateFromTheory(_newTh);
     }
   });
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 
@@ -56,7 +59,7 @@ function addTheoryManual() {
   if (!name) return;
   const formula = prompt("数式・関係式:", "k(T) = A * exp(-Ea / (R * T))") || "";
   const featId = state.stage1.features[0]?.id || "X1";
-  state.stage2.theories.push({
+  const _newTh = ({
     id: "TH-" + (state.stage2.theories.length + 1),
     featureId: featId,
     name: name.trim(),
@@ -64,12 +67,16 @@ function addTheoryManual() {
     validRange: "標準条件範囲",
     notes: ""
   });
+  state.stage2.theories.push(_newTh);
+  if (typeof autoHydrateFromTheory === 'function') autoHydrateFromTheory(_newTh);
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }
 
 function removeTheoryItem(idx) {
   state.stage2.theories.splice(idx, 1);
   saveState();
+  if (state.stage2.theories.length && typeof autoHydrateFromTheory === 'function') { autoHydrateFromTheory(state.stage2.theories[state.stage2.theories.length - 1]); }
   renderStage2();
 }

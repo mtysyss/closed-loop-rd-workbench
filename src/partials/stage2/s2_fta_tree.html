@@ -1,18 +1,25 @@
-<div class="card">
-  <div class="card-header">
-    <h2 class="card-title">[S2-2] デュアルFTA（親ゲート＋入れ子構造・ホバー編集）：<span id="s2FtaModeLabel">機能FTA</span></h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" onclick="seedFtaFromStage1()">機能系統図・要求からFTAひな型生成</button>
-      <button type="button" id="btnFtaModeFunc" onclick="setFtaMode('function')">機能FTA（機能起点）</button>
-      <button type="button" id="btnFtaModeEvent" onclick="setFtaMode('event')">事象FTA（事象起点）</button>
-      <button type="button" class="btn-primary" onclick="addFtaNodePrompt(null)">+ トップ事象追加</button>
+<div id="sec-s2-fta" class="smart-section is-empty">
+  <div class="smart-section-header" onclick="handleSmartSectionClick('sec-s2-fta', 's2_fta_add')">
+    <div class="smart-section-title">
+      <span class="smart-section-chevron">▶</span>
+      <span>[S2-2] デュアルFTA（機能FTA / 事象FTA）：<span id="s2FtaModeLabel">機能FTA</span></span>
+      <span class="smart-section-summary"></span>
     </div>
+    <span class="badge b-info smart-status-badge">＋ 未入力（クリックして入力）</span>
   </div>
-  <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">
-    ※ IEC 61025準拠の親ゲート方式です。親ノードのホバー吹き出しで「下位子ノード群の結合ゲート（OR：いずれか発生 / AND：すべて同時発生）」を設定でき、複合条件は中間ノードの入れ子で表現します。
-  </div>
-  <div class="scroll-box-wrap">
-    <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s2-fta')">サイズリセット</button>
-    <div class="scroll-box" data-box-id="s2-fta" data-default-height="230px" id="s2FtaContainer"></div>
+  <div class="smart-section-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+      <span style="font-size:11.5px;color:var(--muted);">※ 親ノードホバーで下位結合ゲート(OR/AND)と性質タグを編集できます。</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn-xs" onclick="seedFtaFromStage1()">Stage 1からひな型生成</button>
+        <button type="button" class="btn-xs" id="btnFtaModeFunc" onclick="setFtaMode('function')">機能FTA</button>
+        <button type="button" class="btn-xs" id="btnFtaModeEvent" onclick="setFtaMode('event')">事象FTA</button>
+        <button type="button" class="btn-xs btn-primary" onclick="openSectionInputModal('s2_fta_add')">＋ トップ事象追加</button>
+      </div>
+    </div>
+    <div class="scroll-box-wrap">
+      <button type="button" class="size-reset-btn" onclick="resetScrollBoxHeight('s2-fta')">サイズリセット</button>
+      <div class="scroll-box" data-box-id="s2-fta" data-default-height="230px" id="s2FtaContainer"></div>
+    </div>
   </div>
 </div>
